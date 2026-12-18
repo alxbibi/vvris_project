@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Edit student {{ student.name }}</h1>
+
+    <form method="POST" action="/students/{{ student.id }}/edit">
+        <label>Informatics: <input type="number" name="inf_score" value="{{ student.inf_score }}"></label>
+        <label>Math Analysis: <input type="number" name="ma_score" value="{{ student.ma_score }}"></label>
+        <label>History: <input type="number" name="history_score" value="{{ student.history_score }}"></label>
+        <button type="submit">Save</button>
+    </form>
+    <a href="http://localhost:8000/students">Back</a>
+{% endblock %}

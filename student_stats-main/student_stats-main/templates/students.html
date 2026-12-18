@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Students</h1>
+
+    <table border=1>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Informatics score</th>
+            <th>Math Analysis score</th>
+            <th>History score</th>
+        </tr>
+
+        {% for student in students %}
+        <tr>
+            <td>{{ student.id }}</td>
+            <td> <a href="http://localhost:8000/students/{{ student.id }}">{{ student.name }}</a> </td>
+            <td>{{ student.inf_score }}</td>
+            <td>{{ student.ma_score }}</td>
+            <td>{{ student.history_score }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <a href="http://localhost:8000/stat">Stats</a>
+
+    <form method="post" action="/api/logout">
+        <button type="submit">Logout</button>
+    </form>
+{% endblock %}

@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Новый студент</h1>
+
+    <form id="student-form" novalidate>
+        <label>Имя: <input type="text" name="name"></label><br><br>
+        <label>Информатика: <input type="number" name="inf_score" value="0"></label><br><br>
+        <label>Математика: <input type="number" name="ma_score" value="0"></label><br><br>
+        <label>История: <input type="number" name="history_score" value="0"></label><br><br>
+        <button type="submit">Создать</button>
+    </form>
+    <div id="student-message"></div>
+
+    <script>
+        const form = document.getElementById('student-form');
+        const button = form.querySelector('button[type="submit"]');
+        const message = document.getElementById('student-message');
+
+        const fieldsNames = {
+            name: 'Имя',
+            inf_score: 'Информатика',
+            ma_score: 'Математика',
+            history_score: 'История'
+        }
+
+        function validationMessage(error) {
+            const field = error.loc[error.loc.length - 1];
+            const label = fieldsNames[field] || 'Данные';
+            if (error.type === 'missing') {
+                return label + ': заполните  данные'
+            }
+            if (field === 'name') {
+                return label + ': Введите строку длиной от 1 до 100 символов'
+            }
+            if (fieldsNames[field]) {
+                return label + ': Введите целое число от 0 до 100'
+            }
+        }
+
+        form.addEventListener('submit', async function (event) {
+            console.log("Начало event listener");
+            event.preventDefault();
+            button.disabled = true;
+
+            message.className = '';
+            message.textContent = 'Отправка...';
+
+            console.log("Перед фором");
+
+            const data = {name: form.elements.name.value};
+            for (const field of ['inf_score', 'ma_score', 'history_score']) {
+                const value = form.elements[field].value
+                data[field] = value === '' ? null : Number(value)
+            }
+            console.log("Перед запросом");
+
+            try {
+                const response = await fetch('/api/students', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(data)
+                });
+
+                console.log("После запросом");
+
+                const result = response.headers.get('content-type')?.includes('json') ? await response.json() : null;
+
+                if (response.ok) {
+                    message.className = 'success';
+                    message.textContent = 'Студент создан';
+                } else {
+                    message.className = 'error';
+                    if (response.status === 422 && Array.isArray(result?.detail)) {
+                        message.textContent = result.detail.map(validationMessage).join('\n');
+                    } else {
+                        message.textContent = typeof result.detail === 'string' ? result.detail : 'Не удалось создать студента';
+                    }
+                }
+            } catch (error) {
+                message.className = 'error';
+                message.textContent = 'Не удалось связаться с сервером';
+            } finally {
+                button.disabled = false;
+            }
+        })
+    </script>
+{% endblock %}

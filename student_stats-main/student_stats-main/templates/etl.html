@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>ETL</h1>
+
+    {% if msg == "uploaded" %}
+        <p>Файл сохранен в /data/uploads </p>
+    {% elif msg == "finished" %}
+        <p>Пайплайн завершен ({% if last_run_id %} Запуск {{ last_run_id }}{% endif %})</p>
+    {% elif msg == "failed" %}
+        <p class="error">Пайплайн упал - текст ошибки ниже</p>
+    {% endif %}
+
+    {% if error == "nofile" %}
+        <p class="error">Файл не выбран</p>
+    {% elif error == "notcsv" %}
+        <p class="error">Нкжен файл csv</p>
+    {% elif error == "big" %}
+        <p class="error">Файл слишком большой</p>
+    {% endif %}
+
+    <h2>Загрузить csv файл</h2>
+    <form method="post" action="/etl/upload" enctype="multipart/form-data">
+        <input type="file" name="file" accept="text/csv" required>
+        <button type="submit">Загрузить</button>
+    </form>
+
+    <h2>Запустить пайплайн</h2>
+    <form method="post" action="/etl/run">
+        <select name="source" id="source">
+            {% for s in sources %}
+                <option value="{{ s }}">{{ s }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Запустить</button>
+    </form>
+
+    <h2>История запусков</h2>
+    <table>
+        <tr>
+            <th>ID</th><th>Mode</th><th>Файл</th><th>Статус</th>
+            <th>Начало</th><th>Конец</th><th>Извлечено</th><th>Отклонено</th>
+            <th>Кто запустил</th><th>Ошибка</th>
+        </tr>
+        {% for r in runs %}
+            <tr {% if r.id == last_run_id %}style="background: #fff3cd"{% endif %}>
+                <td>{{ r.id }}</td>
+                <td>{{ r.mode }}</td>
+                <td>{{ r.source_filename }}</td>
+                <td>{{ r.status }}</td>
+                <td>{{ r.started_at.strftime("%H:%M:%S") }}</td>
+                <td>{{ r.finished_at.strftime("%H:%M:%S") if r.finished_at else "---"}}</td>
+                <td>{{ r.rows_extracted }}</td>
+                <td>{{ r.rows_rejected }}</td>
+                <td>{{ r.started_by.username if r.started_by else "---"}}</td>
+                <td>{{ r.error }}</td>
+            </tr>
+        {% endfor %}
+    </table>
+ {% endblock %}

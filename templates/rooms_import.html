@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Импорт комнат{% endblock %}
+
+{% block content %}
+<h1>Импорт комнат из CSV</h1>
+
+<p>Формат файла: <code>room_number,floor,capacity,status</code></p>
+<p>Статус может быть: <code>available</code>, <code>occupied</code>, <code>repair</code>.</p>
+
+<form method="post" action="/rooms/import" enctype="multipart/form-data">
+    <p>
+        CSV-файл:<br>
+        <input type="file" name="file" accept=".csv" required>
+    </p>
+    <p><button type="submit">Загрузить</button></p>
+</form>
+
+<p><a href="/rooms">Назад к комнатам</a></p>
+
+{% if import_result %}
+    <p><strong>Добавлено комнат: {{ added }}</strong></p>
+
+    {% if skipped %}
+        <h3>Пропущено (номера уже существуют)</h3>
+        <ul>
+            {% for s in skipped %}<li>{{ s }}</li>{% endfor %}
+        </ul>
+    {% endif %}
+
+    {% if errors %}
+        <h3>Ошибки в строках</h3>
+        <ul>
+            {% for e in errors %}<li>{{ e }}</li>{% endfor %}
+        </ul>
+    {% endif %}
+{% endif %}
+{% endblock %}

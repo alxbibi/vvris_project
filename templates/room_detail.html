@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Комната {{ room.room_number }}{% endblock %}
+
+{% block content %}
+<h1>Комната {{ room.room_number }}</h1>
+<p><a href="/rooms">Назад к списку</a></p>
+
+<h2>Информация</h2>
+<ul>
+    <li>Этаж: <strong>{{ room.floor }}</strong></li>
+    <li>Вместимость: <strong>{{ room.capacity }}</strong></li>
+    <li>Статус: {{ room_status_labels[room.status] }}</li>
+</ul>
+
+{% if user.role == "commandant" %}
+    <p><a href="/rooms/{{ room.id }}/edit">Редактировать</a></p>
+    <form method="post" action="/rooms/{{ room.id }}/delete">
+        <button type="submit">Удалить</button>
+    </form>
+{% endif %}
+
+<h2>Жильцы</h2>
+{% if residents %}
+    <ul>
+        {% for r in residents %}
+            <li>{{ r.user.full_name if r.user else "—" }} — {{ r.faculty }}, курс {{ r.course }}</li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>Жильцов нет.</p>
+{% endif %}
+
+<h2>Заявки на ремонт</h2>
+{% if requests %}
+    <table border="1" cellpadding="6">
+        <tr>
+            <th>Название</th>
+            <th>Автор</th>
+            <th>Статус</th>
+            <th>Дата</th>
+        </tr>
+        {% for r in requests %}
+            <tr>
+                <td>{{ r.title }}</td>
+                <td>{{ r.author.full_name }}</td>
+                <td>{{ request_status_labels[r.status] }}</td>
+                <td>{{ r.created_at.strftime("%d.%m.%Y %H:%M") }}</td>
+            </tr>
+        {% endfor %}
+    </table>
+{% else %}
+    <p>Заявок нет.</p>
+{% endif %}
+{% endblock %}

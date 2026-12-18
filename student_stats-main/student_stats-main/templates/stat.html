@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Statistics</h1>
+
+    <table>
+        <tr>
+            <th>Subject</th>
+            <th>Mean</th>
+            <th>Max</th>
+            <th>Min</th>
+        </tr>
+        {% for row in stats %}
+            <tr>
+                <td>{{ row.subject }}</td>
+                <td>{{ row.avg | round(1) }}</td>
+                <td>{{ row.max }}</td>
+                <td>{{ row.min }}</td>
+            </tr>
+        {% endfor %}
+    </table>
+    <a href="http://localhost:8000/students">Back</a>
+{% endblock %}

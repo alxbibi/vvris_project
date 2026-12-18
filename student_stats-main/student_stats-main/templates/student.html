@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Student info</h1>
+<ul>
+	<li>Name: {{ student.name }}</li>
+	<li>Informatics score: {{ student.inf_score }}</li>
+	<li>Math Analysis score: {{ student.ma_score }}</li>
+	<li>History score: {{ student.history_score }} </li>
+</ul>
+<a href="http://localhost:8000/students">Back</a>
+{% endblock %}

@@ -1,0 +1,8 @@
+fastapi
+SQLAlchemy
+pydantic
+Jinja2
+python-multipart
+email-validator
+uvicorn
+pytest

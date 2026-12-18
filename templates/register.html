@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Регистрация{% endblock %}
+
+{% block content %}
+<h1>Регистрация</h1>
+
+<form method="post" action="/register">
+    <p>
+        Email:<br>
+        <input type="email" name="email" value="{{ form.email or '' }}" required>
+    </p>
+    <p>
+        ФИО:<br>
+        <input type="text" name="full_name" value="{{ form.full_name or '' }}" required>
+    </p>
+    <p>
+        Пароль (минимум 6 символов):<br>
+        <input type="password" name="password" required>
+    </p>
+    <p>
+        Повторите пароль:<br>
+        <input type="password" name="password_confirm" required>
+    </p>
+    <p><button type="submit">Зарегистрироваться</button></p>
+</form>
+
+<p>Уже есть аккаунт? <a href="/login">Войти</a></p>
+{% endblock %}

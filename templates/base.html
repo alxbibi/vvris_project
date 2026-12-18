@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Студенческое общежитие{% endblock %}</title>
+</head>
+<body>
+<nav>
+    <a href="/">Главная</a> |
+    <a href="/rooms">Комнаты</a> |
+    {% if user and user.role == "commandant" %}<a href="/residents">Жильцы</a> |{% endif %}
+    <a href="/requests">Заявки</a>
+    {% if user and user.role == "commandant" %} | <a href="/rooms/import">Импорт CSV</a>{% endif %}
+</nav>
+
+{% if user %}
+    <p>
+        Вы вошли как: <strong>{{ user.full_name }}</strong>
+        ({{ "комендант" if user.role == "commandant" else "студент" }})
+    </p>
+    <form method="post" action="/logout">
+        <button type="submit">Выйти</button>
+    </form>
+{% endif %}
+
+<hr>
+
+{% for e in errors or [] %}
+    <p><strong>Ошибка:</strong> {{ e }}</p>
+{% endfor %}
+{% if error %}
+    <p><strong>Ошибка:</strong> {{ error }}</p>
+{% endif %}
+{% if msg %}
+    <p><strong>Успех:</strong> {{ msg }}</p>
+{% endif %}
+
+{% block content %}{% endblock %}
+</body>
+</html>

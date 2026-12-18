@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Комнаты{% endblock %}
+
+{% block content %}
+<h1>Комнаты</h1>
+
+{% if user.role == "commandant" %}
+    <p><a href="/rooms/create">Добавить комнату</a> | <a href="/rooms/import">Импорт CSV</a></p>
+{% endif %}
+
+<table border="1" cellpadding="6">
+    <tr>
+        <th>Номер</th>
+        <th>Этаж</th>
+        <th>Жильцы</th>
+        <th>Статус</th>
+        {% if user.role == "commandant" %}<th></th>{% endif %}
+    </tr>
+    {% for item in rooms %}
+        <tr>
+            <td><a href="/rooms/{{ item.room.id }}">{{ item.room.room_number }}</a></td>
+            <td>{{ item.room.floor }}</td>
+            <td>{{ item.residents_count }} / {{ item.room.capacity }}</td>
+            <td>{{ item.status_label }}</td>
+            {% if user.role == "commandant" %}
+                <td><a href="/rooms/{{ item.room.id }}/edit">Изменить</a></td>
+            {% endif %}
+        </tr>
+    {% endfor %}
+</table>
+{% endblock %}

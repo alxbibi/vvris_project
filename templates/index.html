@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Главная</h1>
+
+{% if user.role == "commandant" %}
+    <ul>
+        <li>Всего комнат: <strong>{{ stats.rooms }}</strong></li>
+        <li>Свободных комнат: <strong>{{ stats.available }}</strong></li>
+        <li>Жильцов: <strong>{{ stats.residents }}</strong></li>
+        <li>Открытых заявок: <strong>{{ stats.new_requests }}</strong></li>
+    </ul>
+    <p><a href="/rooms">Управление комнатами</a> | <a href="/requests">Заявки на ремонт</a></p>
+{% else %}
+    {% if resident %}
+        <p>
+            Ваша комната: <strong>{{ resident.room.room_number }}</strong> —
+            этаж {{ resident.room.floor }}, мест {{ resident.room.capacity }},
+            статус: {{ room_status_labels[resident.room.status] }}
+        </p>
+        <p>
+            Факультет: {{ resident.faculty }}, курс {{ resident.course }},
+            заселён с {{ resident.check_in_date.strftime("%d.%m.%Y") }}
+        </p>
+
+        <h2>Соседи по комнате</h2>
+        {% if neighbors %}
+            <table border="1" cellpadding="6">
+                <tr><th>ФИО</th><th>Факультет</th><th>Курс</th></tr>
+                {% for n in neighbors %}
+                    <tr>
+                        <td>{{ n.user.full_name if n.user else "—" }}</td>
+                        <td>{{ n.faculty }}</td>
+                        <td>{{ n.course }}</td>
+                    </tr>
+                {% endfor %}
+            </table>
+        {% else %}
+            <p>Соседей нет.</p>
+        {% endif %}
+
+        <h2>Заявки по вашей комнате</h2>
+        {% if my_requests %}
+            <table border="1" cellpadding="6">
+                <tr><th>Название</th><th>Статус</th><th>Дата</th></tr>
+                {% for r in my_requests %}
+                    <tr>
+                        <td>{{ r.title }}</td>
+                        <td>{{ request_status_labels[r.status] }}</td>
+                        <td>{{ r.created_at.strftime("%d.%m.%Y %H:%M") }}</td>
+                    </tr>
+                {% endfor %}
+            </table>
+        {% else %}
+            <p>Заявок нет.</p>
+        {% endif %}
+
+        <p><a href="/requests">Подать заявку</a></p>
+    {% else %}
+        <p>Вы ещё не заселены в общежитие. Обратитесь к коменданту.</p>
+    {% endif %}
+{% endif %}
+{% endblock %}

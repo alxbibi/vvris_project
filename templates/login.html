@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Вход{% endblock %}
+
+{% block content %}
+<h1>Вход</h1>
+
+<form method="post" action="/login">
+    <p>
+        Email:<br>
+        <input type="email" name="email" required>
+    </p>
+    <p>
+        Пароль:<br>
+        <input type="password" name="password" required>
+    </p>
+    <p><button type="submit">Войти</button></p>
+</form>
+
+<p>Нет аккаунта? <a href="/register">Зарегистрироваться</a></p>
+{% endblock %}

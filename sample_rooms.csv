@@ -1,0 +1,8 @@
+room_number,floor,capacity,status
+101,1,2,occupied
+103,1,2,available
+204,2,3,available
+302,3,2,available
+401,4,4,available
+402,4,4,available
+305,0,2,repair

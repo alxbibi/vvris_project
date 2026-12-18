@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Students Stat</title>
+    <style>
+        body {font-family: sans-serif; margin: 20px;}
+        nav {margin-bottom: 20px; padding: 10px; background: #f0f0f0;}
+        table {border-collapse: collapse;}
+        th, td { border: 1px solid #999; padding: 6px 10px;}
+        .error {color: red}
+        .success {color: green}
+        form.inline { display: inline }
+    </style>
+</head>
+<nav>
+    <a href="/students">Студенты</a>
+
+    {% if user and user.role == "admin" %}
+        <a href="/etl">ETL</a>
+    {% endif %}
+
+    {% if user %}
+        <p>Вы вошли как {{ user.username }}</p>
+        <span style="float: right">
+            <form class="inline" method="post" action="/api/logout">
+                <button type="submit">Logout</button>
+            </form>
+        </span>
+    {% endif %}
+</nav>
+
+{% block content %} {% endblock %}
+</body>
+</html>

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}{{ "Редактирование комнаты" if mode == "edit" else "Новая комната" }}{% endblock %}
+
+{% block content %}
+<h1>{% if mode == "edit" %}Редактировать комнату {{ room.room_number }}{% else %}Новая комната{% endif %}</h1>
+
+<form method="post" action="{% if mode == 'edit' %}/rooms/{{ room.id }}/edit{% else %}/rooms/create{% endif %}">
+    <p>
+        Номер комнаты:<br>
+        <input type="text" name="room_number" value="{{ form.room_number or '' }}" required>
+    </p>
+    <p>
+        Этаж:<br>
+        <input type="number" name="floor" min="1" value="{{ form.floor or '' }}" required>
+    </p>
+    <p>
+        Вместимость:<br>
+        <input type="number" name="capacity" min="1" value="{{ form.capacity or '' }}" required>
+    </p>
+    <p>
+        Статус:<br>
+        <select name="status">
+            <option value="available" {% if form.status == "available" %}selected{% endif %}>Свободна</option>
+            <option value="occupied" {% if form.status == "occupied" %}selected{% endif %}>Занята</option>
+            <option value="repair" {% if form.status == "repair" %}selected{% endif %}>Ремонт</option>
+        </select>
+    </p>
+    <p>
+        <button type="submit">Сохранить</button>
+        <a href="/rooms">Отмена</a>
+    </p>
+</form>
+{% endblock %}

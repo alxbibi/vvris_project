@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Жильцы{% endblock %}
+
+{% block content %}
+<h1>Жильцы</h1>
+
+<h2>Заселить студента</h2>
+<form method="post" action="/residents/add">
+    <p>
+        Студент:<br>
+        <select name="user_id" required>
+            <option value="">— выберите —</option>
+            {% for s in students %}
+                <option value="{{ s.id }}" {% if form.user_id == s.id|string %}selected{% endif %}>
+                    {{ s.full_name }} ({{ s.email }})
+                </option>
+            {% endfor %}
+        </select>
+    </p>
+    <p>
+        Комната:<br>
+        <select name="room_id" required>
+            <option value="">— выберите —</option>
+            {% for r in rooms %}
+                <option value="{{ r.id }}" {% if form.room_id == r.id|string %}selected{% endif %}>
+                    {{ r.room_number }} (этаж {{ r.floor }}, мест {{ r.capacity }})
+                </option>
+            {% endfor %}
+        </select>
+    </p>
+    <p>
+        Факультет:<br>
+        <input type="text" name="faculty" value="{{ form.faculty or '' }}" required>
+    </p>
+    <p>
+        Курс:<br>
+        <input type="number" name="course" min="1" max="6" value="{{ form.course or '' }}" required>
+    </p>
+    <p>
+        Дата заселения:<br>
+        <input type="date" name="check_in_date" value="{{ form.check_in_date or '' }}" required>
+    </p>
+    <p><button type="submit">Заселить</button></p>
+</form>
+
+<table border="1" cellpadding="6">
+    <tr>
+        <th>Студент</th>
+        <th>Комната</th>
+        <th>Факультет</th>
+        <th>Курс</th>
+        <th>Дата заселения</th>
+        <th></th>
+    </tr>
+    {% for r in residents %}
+        <tr>
+            <td>{{ r.user.full_name if r.user else "—" }}</td>
+            <td><a href="/rooms/{{ r.room_id }}">{{ r.room.room_number }}</a></td>
+            <td>{{ r.faculty }}</td>
+            <td>{{ r.course }}</td>
+            <td>{{ r.check_in_date.strftime("%d.%m.%Y") }}</td>
+            <td>
+                <form method="post" action="/residents/{{ r.id }}/delete">
+                    <button type="submit">Выселить</button>
+                </form>
+            </td>
+        </tr>
+    {% endfor %}
+</table>
+{% endblock %}
